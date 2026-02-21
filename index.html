@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Lamaran Pekerjaan</title>
+    <meta
+      name="description"
+      content="Formulir lamaran pekerjaan online - Kirimkan lamaran Anda dengan mudah dan cepat"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="floating-shape shape-3"></div>
+      <div class="floating-shape shape-4"></div>
+      <div class="floating-shape shape-5"></div>
+    </div>
+
+    <div class="container">
+      <!-- Header -->
+      <header class="form-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"
+              />
+              <path d="M16 7V5a4 4 0 0 0-8 0v2" />
+              <circle cx="12" cy="14" r="2" />
+            </svg>
+          </div>
+          <h1>Form Lamaran Pekerjaan</h1>
+        </div>
+        <p class="subtitle">
+          Silakan lengkapi formulir di bawah ini untuk mengajukan lamaran
+          pekerjaan
+        </p>
+      </header>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="step active" data-step="1">
+            <div class="step-circle">1</div>
+            <span>Data Diri</span>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-circle">2</div>
+            <span>Pendidikan</span>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle">3</div>
+            <span>Pengalaman</span>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-circle">4</div>
+            <span>Dokumen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="applicationForm" novalidate>
+        <!-- Step 1: Data Diri -->
+        <div class="form-step active" id="step1">
+          <div class="step-title">
+            <div class="step-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h2>Data Diri</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaLengkap"
+                >Nama Lengkap <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="namaLengkap"
+                  name="namaLengkap"
+                  placeholder="Masukkan nama lengkap Anda"
+                  required
+                />
+                <span class="input-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+              </div>
+              <span class="error-message" id="namaLengkapError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="contoh@email.com"
+                  required
+                />
+                <span class="input-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M22 4L12 13 2 4" />
+                  </svg>
+                </span>
+              </div>
+              <span class="error-message" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telepon"
+                >No. Telepon <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="tel"
+                  id="telepon"
+                  name="telepon"
+                  placeholder="08xxxxxxxxxx"
+                  required
+                />
+                <span class="input-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <span class="error-message" id="teleponError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="tempatLahir"
+                >Tempat, Tanggal Lahir <span class="required">*</span></label
+              >
+              <div class="input-row">
+                <div class="input-wrapper flex-1">
+                  <input
+                    type="text"
+                    id="tempatLahir"
+                    name="tempatLahir"
+                    placeholder="Kota kelahiran"
+                    required
+                  />
+                </div>
+                <div class="input-wrapper flex-1">
+                  <input
+                    type="date"
+                    id="tanggalLahir"
+                    name="tanggalLahir"
+                    required
+                  />
+                </div>
+              </div>
+              <span class="error-message" id="tempatLahirError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="jenisKelamin"
+                >Jenis Kelamin <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input
+                    type="radio"
+                    name="jenisKelamin"
+                    value="Laki-laki"
+                    required
+                  />
+                  <span class="radio-custom"></span>
+                  Laki-laki
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="jenisKelamin" value="Perempuan" />
+                  <span class="radio-custom"></span>
+                  Perempuan
+                </label>
+              </div>
+              <span class="error-message" id="jenisKelaminError"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="alamat"
+                >Alamat Lengkap <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <textarea
+                  id="alamat"
+                  name="alamat"
+                  rows="3"
+                  placeholder="Masukkan alamat lengkap Anda"
+                  required
+                ></textarea>
+              </div>
+              <span class="error-message" id="alamatError"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Pendidikan -->
+        <div class="form-step" id="step2">
+          <div class="step-title">
+            <div class="step-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5" />
+              </svg>
+            </div>
+            <h2>Riwayat Pendidikan</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pendidikanTerakhir"
+                >Pendidikan Terakhir <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <select
+                  id="pendidikanTerakhir"
+                  name="pendidikanTerakhir"
+                  required
+                >
+                  <option value="">-- Pilih Pendidikan --</option>
+                  <option value="SMA/SMK">SMA / SMK</option>
+                  <option value="D3">Diploma (D3)</option>
+                  <option value="S1">Sarjana (S1)</option>
+                  <option value="S2">Magister (S2)</option>
+                  <option value="S3">Doktor (S3)</option>
+                </select>
+              </div>
+              <span class="error-message" id="pendidikanTerakhirError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="namaInstitusi"
+                >Nama Institusi <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="namaInstitusi"
+                  name="namaInstitusi"
+                  placeholder="Nama universitas / sekolah"
+                  required
+                />
+              </div>
+              <span class="error-message" id="namaInstitusiError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="jurusan"
+                >Jurusan / Program Studi <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="jurusan"
+                  name="jurusan"
+                  placeholder="Contoh: Teknik Informatika"
+                  required
+                />
+              </div>
+              <span class="error-message" id="jurusanError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="tahunLulus"
+                >Tahun Lulus <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="tahunLulus"
+                  name="tahunLulus"
+                  placeholder="Contoh: 2024"
+                  min="1990"
+                  max="2030"
+                  required
+                />
+              </div>
+              <span class="error-message" id="tahunLulusError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="ipk">IPK / Nilai Rata-rata</label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="ipk"
+                  name="ipk"
+                  placeholder="Contoh: 3.50"
+                  step="0.01"
+                  min="0"
+                  max="4"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Pengalaman Kerja -->
+        <div class="form-step" id="step3">
+          <div class="step-title">
+            <div class="step-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
+            </div>
+            <h2>Pengalaman Kerja</h2>
+          </div>
+
+          <div id="pengalamanContainer">
+            <div class="experience-card" data-index="0">
+              <div class="card-header">
+                <h3>Pengalaman #1</h3>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nama Perusahaan</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      name="namaPerusahaan_0"
+                      placeholder="Nama perusahaan"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Posisi / Jabatan</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      name="posisi_0"
+                      placeholder="Contoh: Web Developer"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Tahun Mulai</label>
+                  <div class="input-wrapper">
+                    <input type="month" name="tahunMulai_0" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Tahun Selesai</label>
+                  <div class="input-wrapper">
+                    <input type="month" name="tahunSelesai_0" />
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label>Deskripsi Pekerjaan</label>
+                  <div class="input-wrapper">
+                    <textarea
+                      name="deskripsiPekerjaan_0"
+                      rows="3"
+                      placeholder="Jelaskan tanggung jawab dan pencapaian Anda"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-add" id="addExperience">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            Tambah Pengalaman Kerja
+          </button>
+
+          <!-- Keahlian -->
+          <div class="step-title" style="margin-top: 2rem">
+            <div class="step-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <h2>Keahlian</h2>
+          </div>
+
+          <div class="skills-section">
+            <div class="form-group full-width">
+              <label for="skillInput">Tambahkan Keahlian Anda</label>
+              <div class="skill-input-row">
+                <div class="input-wrapper flex-1">
+                  <input
+                    type="text"
+                    id="skillInput"
+                    placeholder="Contoh: Microsoft Office, Photoshop, dll."
+                  />
+                </div>
+                <button type="button" class="btn-add-skill" id="addSkill">
+                  + Tambah
+                </button>
+              </div>
+              <div class="skills-tags" id="skillsTags"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Upload Dokumen -->
+        <div class="form-step" id="step4">
+          <div class="step-title">
+            <div class="step-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <h2>Upload Dokumen</h2>
+          </div>
+
+          <div class="upload-grid">
+            <div class="upload-area" id="uploadCV">
+              <div class="upload-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <h3>CV / Resume <span class="required">*</span></h3>
+              <p>Seret file ke sini atau klik untuk memilih</p>
+              <span class="upload-format">PDF, DOC, DOCX (Maks. 5MB)</span>
+              <input
+                type="file"
+                id="cvFile"
+                name="cvFile"
+                accept=".pdf,.doc,.docx"
+                hidden
+              />
+              <div class="file-info" id="cvFileInfo"></div>
+            </div>
+
+            <div class="upload-area" id="uploadFoto">
+              <div class="upload-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </div>
+              <h3>Pas Foto</h3>
+              <p>Seret file ke sini atau klik untuk memilih</p>
+              <span class="upload-format">JPG, PNG (Maks. 2MB)</span>
+              <input
+                type="file"
+                id="fotoFile"
+                name="fotoFile"
+                accept=".jpg,.jpeg,.png"
+                hidden
+              />
+              <div class="file-info" id="fotoFileInfo"></div>
+            </div>
+
+            <div class="upload-area" id="uploadSurat">
+              <div class="upload-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+              <h3>Surat Lamaran</h3>
+              <p>Seret file ke sini atau klik untuk memilih</p>
+              <span class="upload-format">PDF, DOC, DOCX (Maks. 5MB)</span>
+              <input
+                type="file"
+                id="suratFile"
+                name="suratFile"
+                accept=".pdf,.doc,.docx"
+                hidden
+              />
+              <div class="file-info" id="suratFileInfo"></div>
+            </div>
+          </div>
+
+          <!-- Posisi yang Dilamar -->
+          <div class="form-grid" style="margin-top: 2rem">
+            <div class="form-group">
+              <label for="posisiDilamar"
+                >Posisi yang Dilamar <span class="required">*</span></label
+              >
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="posisiDilamar"
+                  name="posisiDilamar"
+                  placeholder="Contoh: Frontend Developer"
+                  required
+                />
+              </div>
+              <span class="error-message" id="posisiDilamarError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="gajiHarapan">Gaji yang Diharapkan</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="gajiHarapan"
+                  name="gajiHarapan"
+                  placeholder="Contoh: 5.000.000"
+                />
+                <span class="input-icon">Rp</span>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="tentangAnda">Ceritakan Tentang Diri Anda</label>
+              <div class="input-wrapper">
+                <textarea
+                  id="tentangAnda"
+                  name="tentangAnda"
+                  rows="4"
+                  placeholder="Ceritakan secara singkat tentang diri Anda, motivasi, dan mengapa Anda cocok untuk posisi ini..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="form-navigation">
+          <button type="button" class="btn btn-prev" id="prevBtn" disabled>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Sebelumnya
+          </button>
+          <button type="button" class="btn btn-next" id="nextBtn">
+            Selanjutnya
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+          <button
+            type="submit"
+            class="btn btn-submit"
+            id="submitBtn"
+            style="display: none"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22 11 13 2 9 22 2z" />
+            </svg>
+            Kirim Lamaran
+          </button>
+        </div>
+      </form>
+
+      <!-- Success Modal -->
+      <div class="modal-overlay" id="successModal">
+        <div class="modal">
+          <div class="modal-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h2>Lamaran Terkirim!</h2>
+          <p>
+            Terima kasih telah mengirimkan lamaran Anda. Kami akan menghubungi
+            Anda segera.
+          </p>
+          <button class="btn btn-submit" id="closeModal">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="form.Js"></script>
+  </body>
+</html>
